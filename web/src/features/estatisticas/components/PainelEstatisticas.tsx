@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useEstatisticas } from '../api/estatisticasApi'
 import type { ContagemSessao } from '../types'
 import styles from './PainelEstatisticas.module.css'
@@ -17,9 +18,11 @@ function formatarSegundos(ms: number | null) {
 
 export function PainelEstatisticas({ sessao, pontos, segundos, patos, pausado, onAlternarPausa }: Props) {
   const { data, isError, isPending } = useEstatisticas()
+  // Só vale no celular: lá o placar completo fica recolhido para não cobrir a tela.
+  const [aberto, setAberto] = useState(false)
 
   return (
-    <aside className={styles.painel} aria-label="Estatísticas do pato">
+    <aside className={styles.painel} aria-label="Estatísticas do pato" data-aberto={aberto}>
       <h2 className={styles.titulo}>Placar</h2>
 
       <p className={styles.pontos}>
@@ -29,6 +32,7 @@ export function PainelEstatisticas({ sessao, pontos, segundos, patos, pausado, o
         {segundos} s sem ser capturado · {patos} {patos === 1 ? 'pato' : 'patos'}
       </p>
 
+      <div className={styles.detalhes}>
       <table className={styles.tabela}>
         <thead>
           <tr>
@@ -59,13 +63,24 @@ export function PainelEstatisticas({ sessao, pontos, segundos, patos, pausado, o
       <p className={styles.recorde}>
         Roubo mais rápido: <strong>{formatarSegundos(data?.rouboMaisRapidoMs ?? null)}</strong>
       </p>
+      </div>
 
       {isPending && <p className={styles.aviso}>Carregando o placar…</p>}
       {isError && <p className={styles.aviso}>API indisponível: contando só a sua sessão.</p>}
 
-      <button type="button" className={styles.botao} onClick={onAlternarPausa}>
-        {pausado ? 'Soltar o pato' : 'Prender o pato'}
-      </button>
+      <div className={styles.acoes}>
+        <button type="button" className={styles.botao} onClick={onAlternarPausa}>
+          {pausado ? 'Soltar o pato' : 'Prender o pato'}
+        </button>
+        <button
+          type="button"
+          className={`${styles.botao} ${styles.botaoSecundario} ${styles.alternar}`}
+          aria-expanded={aberto}
+          onClick={() => setAberto(a => !a)}
+        >
+          {aberto ? 'Ocultar placar' : 'Ver placar'}
+        </button>
+      </div>
     </aside>
   )
 }

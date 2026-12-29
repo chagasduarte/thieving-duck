@@ -84,11 +84,30 @@
 }
 
 @media (max-width: 720px) {
+  .cabecalho {
+    top: 16px;
+    left: 16px;
+  }
+
+  .titulo {
+    font-size: 28px;
+  }
+
+  .subtitulo {
+    font-size: 14px;
+  }
+
+  /* No celular o painel ocupa o rodapé; os avisos ficam no alto, abaixo do título. */
   .mensagem {
-    top: auto;
-    bottom: 300px;
+    top: 84px;
+    width: calc(100% - 32px);
     white-space: normal;
     text-align: center;
-    width: calc(100% - 48px);
+    font-size: 14px;
+  }
+
+  .barraAgitacao {
+    top: 148px;
+    width: calc(100% - 64px);
   }
 }

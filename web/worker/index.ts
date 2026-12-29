@@ -17,7 +17,7 @@ const AVISO = `
   #fora-do-ar button { margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 10px;
     background: #f6c843; color: #0f172a; font: inherit; font-weight: 700 }
   #fora-do-ar button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px }
-  @media (max-width: 720px) { #fora-do-ar { top: 128px; bottom: auto; right: 24px; max-width: none } }
+  @media (max-width: 720px) { #fora-do-ar { top: 164px; bottom: auto; right: 24px; max-width: none } }
 </style>
 <div id="fora-do-ar" role="status">
   <p>O site está fora do ar por alguns instantes. Enquanto ele não volta, cuidado com o pato.</p>

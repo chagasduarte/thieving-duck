@@ -102,3 +102,64 @@
   font-size: 13px;
   color: #64748b;
 }
+
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+
+.botaoSecundario {
+  color: #1e293b;
+  background: #e2e8f0;
+}
+
+.botaoSecundario:hover {
+  background: #cbd5e1;
+}
+
+/* O botão de recolher só existe no celular. */
+.alternar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  /* Barra compacta no rodapé, em vez de um cartão de 300px que cobre a tela. */
+  .painel {
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    width: auto;
+    max-height: 70vh;
+    padding: 12px 14px;
+    overflow-y: auto;
+  }
+
+  .titulo {
+    display: none;
+  }
+
+  .pontos strong {
+    font-size: 26px;
+  }
+
+  .detalhe {
+    margin-bottom: 8px;
+  }
+
+  .detalhes {
+    display: none;
+  }
+
+  .painel[data-aberto='true'] .detalhes {
+    display: block;
+  }
+
+  .botao {
+    margin-top: 6px;
+    padding: 12px;
+  }
+
+  .alternar {
+    display: block;
+  }
+}
