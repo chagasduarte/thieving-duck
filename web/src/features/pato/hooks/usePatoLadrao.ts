@@ -110,13 +110,21 @@ export function usePatoLadrao({ pausado, onEvento }: Opcoes) {
       idQuadro = requestAnimationFrame(quadro)
     }
 
+    // No toque, encostar o dedo já posiciona o cursor (sem contar como sacudida).
+    const aoTocar = (ev: PointerEvent) => {
+      mouse.x = ev.clientX
+      mouse.y = ev.clientY
+    }
+
     window.addEventListener('pointermove', aoMoverMouse)
+    window.addEventListener('pointerdown', aoTocar)
     idQuadro = requestAnimationFrame(quadro)
 
     // Cleanup: sem ele, cada nova execução do efeito deixaria um loop e um listener a mais.
     return () => {
       cancelAnimationFrame(idQuadro)
       window.removeEventListener('pointermove', aoMoverMouse)
+      window.removeEventListener('pointerdown', aoTocar)
       jogoRef.current = null
       setFase('passeando')
       setPlacar(PLACAR_ZERADO)

@@ -20,6 +20,12 @@
   filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
 }
 
+/* A marmita é centrada no ponto do dedo (o cursor de seta usa a ponta). */
+.marmita {
+  top: -18px;
+  left: -20px;
+}
+
 /* Pernas alternando: o andar do pato */
 .pernaA,
 .pernaB {

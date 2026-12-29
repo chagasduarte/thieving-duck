@@ -18,3 +18,17 @@ html.sem-cursor,
 html.sem-cursor * {
   cursor: none !important;
 }
+
+/* Celular: arrastar o dedo move o cursor (a marmita) em vez de rolar a página. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+body {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}

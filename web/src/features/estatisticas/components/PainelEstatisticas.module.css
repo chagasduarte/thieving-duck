@@ -9,6 +9,7 @@
   border-radius: 14px;
   box-shadow: 0 10px 30px rgb(15 23 42 / 0.12);
   z-index: 5;
+  touch-action: pan-y; /* o painel aberto pode rolar; o resto da tela não */
 }
 
 .titulo {

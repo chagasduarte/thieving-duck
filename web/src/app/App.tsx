@@ -18,11 +18,14 @@ const MENSAGENS: Record<Fase, string> = {
   assustado: 'Você se soltou! O pato fugiu assustado.',
 }
 
-const temMouse = () =>
-  typeof window !== 'undefined' && window.matchMedia?.('(pointer: fine)').matches === true
+const consulta = (q: string) => typeof window !== 'undefined' && window.matchMedia?.(q).matches === true
+
+// Mouse ou dedo: os dois "seguram" um cursor. No celular, o cursor vira uma marmita.
+const temPonteiro = () => consulta('(pointer: fine), (pointer: coarse)')
+const ehToque = () => consulta('(pointer: coarse)') && !consulta('(pointer: fine)')
 
 export function App() {
-  const [pausado, setPausado] = useState(() => !temMouse())
+  const [pausado, setPausado] = useState(() => !temPonteiro())
   const [sessao, setSessao] = useState<ContagemSessao>({ Roubo: 0, Resgate: 0, Fuga: 0 })
   const registrar = useRegistrarEvento()
 
@@ -46,9 +49,11 @@ export function App() {
       <header className={styles.cabecalho}>
         <h1 className={styles.titulo}>Pato Ladrão</h1>
         <p className={styles.subtitulo}>
-          {temMouse()
-            ? 'Fique de olho no seu cursor.'
-            : 'Este pato só rouba cursores de mouse. Abra no computador para brincar.'}
+          {!temPonteiro()
+            ? 'Este pato precisa de um mouse ou de um dedo para brincar.'
+            : ehToque()
+              ? 'Fique de olho na sua marmita. Arraste o dedo.'
+              : 'Fique de olho no seu cursor.'}
         </p>
       </header>
 
@@ -69,7 +74,7 @@ export function App() {
       />
 
       {!pausado && Array.from({ length: placar.patos }, (_, i) => <Pato key={i} ref={refDoPato(i)} />)}
-      {!pausado && <CursorFalso ref={cursorRef} />}
+      {!pausado && <CursorFalso ref={cursorRef} marmita={ehToque()} />}
     </main>
   )
 }
