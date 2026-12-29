@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pato-ladrao",
+  "compatibility_date": "2026-12-01",
+  // Publica o RESULTADO do build (web/dist), nunca a pasta do código-fonte.
+  "assets": {
+    "directory": "./dist",
+    // Qualquer rota que não seja um arquivo devolve o index.html (app de página única).
+    "not_found_handling": "single-page-application"
+  }
+}
