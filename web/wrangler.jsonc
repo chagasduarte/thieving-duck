@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pato-ladrao",
+  "name": "thieving-duck",
   "compatibility_date": "2026-12-01",
   // Publica o RESULTADO do build (web/dist), nunca a pasta do código-fonte.
   "assets": {
