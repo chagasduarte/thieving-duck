@@ -1,0 +1,104 @@
+.painel {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 300px;
+  padding: 18px 20px;
+  background: rgb(255 255 255 / 0.92);
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgb(15 23 42 / 0.12);
+  z-index: 5;
+}
+
+.titulo {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.tabela th,
+.tabela td {
+  padding: 6px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tabela thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
+  text-align: right;
+}
+
+.tabela tbody th {
+  font-weight: 500;
+  text-align: left;
+  color: #1e293b;
+}
+
+.tabela td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.recorde {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: #334155;
+}
+
+.aviso {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: #b45309;
+}
+
+.botao {
+  margin-top: 14px;
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  font-weight: 600;
+  color: #ffffff;
+  background: #2563eb;
+  border: 0;
+  border-radius: 10px;
+}
+
+.botao:hover {
+  background: #1d4ed8;
+}
+
+.botao:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+.pontos {
+  margin: 0;
+  font-size: 15px;
+  color: #334155;
+}
+
+.pontos strong {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+}
+
+.detalhe {
+  margin: 2px 0 12px;
+  font-size: 13px;
+  color: #64748b;
+}

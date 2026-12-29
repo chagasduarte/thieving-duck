@@ -1,0 +1,21 @@
+# .NET
+bin/
+obj/
+TestResults/
+*.user
+.vs/
+
+# Node / Vite
+node_modules/
+dist/
+coverage/
+
+# Segredos e ambiente local
+.env
+.env.*
+*.publishsettings
+*.PublishSettings
+
+# Sistema
+.DS_Store
+Thumbs.db

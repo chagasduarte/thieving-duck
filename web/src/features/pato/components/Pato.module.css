@@ -1,0 +1,76 @@
+.pato {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 100px;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate(-200px, -200px);
+  z-index: 10;
+}
+
+.cursor {
+  position: fixed;
+  top: -2px;
+  left: -2px;
+  pointer-events: none;
+  will-change: transform;
+  z-index: 20;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+}
+
+/* Pernas alternando: o andar do pato */
+.pernaA,
+.pernaB {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: passo 0.5s ease-in-out infinite alternate;
+}
+
+.pernaB {
+  animation-delay: -0.25s;
+}
+
+.asa {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+/* Mais rápido quando corre ou foge */
+.pato[data-fase='perseguindo'] .pernaA,
+.pato[data-fase='perseguindo'] .pernaB,
+.pato[data-fase='assustado'] .pernaA,
+.pato[data-fase='assustado'] .pernaB {
+  animation-duration: 0.18s;
+}
+
+.pato[data-fase='assustado'] .asa {
+  animation: bater 0.12s ease-in-out infinite alternate;
+}
+
+@keyframes passo {
+  from {
+    transform: rotate(-22deg);
+  }
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes bater {
+  from {
+    transform: rotate(-25deg);
+  }
+  to {
+    transform: rotate(15deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pernaA,
+  .pernaB,
+  .asa {
+    animation: none !important;
+  }
+}

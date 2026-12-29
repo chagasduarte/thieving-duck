@@ -1,0 +1,94 @@
+.palco {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 22%, rgb(255 255 255 / 0.55) 0 60px, transparent 61px),
+    radial-gradient(circle at 24% 20%, rgb(255 255 255 / 0.5) 0 44px, transparent 45px),
+    radial-gradient(circle at 72% 14%, rgb(255 255 255 / 0.45) 0 52px, transparent 53px),
+    linear-gradient(to bottom, #bfe3f7 0%, #e6f5fb 58%, #b7dd8a 58%, #9ccc6b 100%);
+}
+
+.cabecalho {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+}
+
+.titulo {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f172a;
+}
+
+.subtitulo {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: #334155;
+}
+
+.mensagem {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #0f172a;
+  background: rgb(255 255 255 / 0.85);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 0.1);
+  white-space: nowrap;
+}
+
+.mensagem[data-fase='perseguindo'],
+.mensagem[data-fase='arrastando'] {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+.mensagem[data-fase='assustado'] {
+  color: #ffffff;
+  background: #16a34a;
+}
+
+.barraAgitacao {
+  position: absolute;
+  top: 86px;
+  left: 50%;
+  width: 260px;
+  height: 10px;
+  transform: translateX(-50%);
+  background: rgb(255 255 255 / 0.8);
+  border-radius: 999px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 150ms;
+}
+
+.barraAgitacao[data-visivel='true'] {
+  opacity: 1;
+}
+
+.barraProgresso {
+  width: 100%;
+  height: 100%;
+  background: #16a34a;
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (max-width: 720px) {
+  .mensagem {
+    top: auto;
+    bottom: 300px;
+    white-space: normal;
+    text-align: center;
+    width: calc(100% - 48px);
+  }
+}
