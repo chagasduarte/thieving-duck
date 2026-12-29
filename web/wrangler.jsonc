@@ -2,9 +2,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "thieving-duck",
   "compatibility_date": "2026-12-01",
+  // Repassa tudo ao servidor do site e só mostra o jogo quando ele cai.
+  // Ligue o domínio por ROTA (dominio.com/*), nunca por Custom Domain.
+  "main": "./worker/index.ts",
   // Publica o RESULTADO do build (web/dist), nunca a pasta do código-fonte.
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Sem isto, o jogo responderia no lugar do site em todas as páginas.
+    "run_worker_first": true,
     // Qualquer rota que não seja um arquivo devolve o index.html (app de página única).
     "not_found_handling": "single-page-application"
   }

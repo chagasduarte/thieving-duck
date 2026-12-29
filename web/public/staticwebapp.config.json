@@ -1,7 +1,7 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/assets/*", "/*.svg", "/*.json"]
+    "exclude": ["/pato-assets/*", "/*.svg", "/*.json"]
   },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
