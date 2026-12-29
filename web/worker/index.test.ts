@@ -37,6 +37,35 @@ describe('Worker na frente do site', () => {
     expect(await (await pedir('https://exemplo.com/')).text()).toContain('JOGO')
   })
 
+  describe('servidor que não responde', () => {
+    const servidorMudo = () =>
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(
+          (_: Request, init?: RequestInit) =>
+            new Promise((_ok, falhar) => init?.signal?.addEventListener('abort', () => falhar(new Error('abortado')))),
+        ),
+      )
+    afterEach(() => vi.useRealTimers())
+
+    it('mostra o jogo depois de 5 segundos', async () => {
+      vi.useFakeTimers()
+      servidorMudo()
+      const r = pedir('https://exemplo.com/')
+      await vi.advanceTimersByTimeAsync(5000)
+      expect(await (await r).text()).toContain('JOGO')
+    })
+
+    it('não limita chamadas de API', async () => {
+      vi.useFakeTimers()
+      servidorMudo()
+      let terminou = false
+      void pedir('https://exemplo.com/api/relatorio', 'application/json').then(() => (terminou = true))
+      await vi.advanceTimersByTimeAsync(60_000)
+      expect(terminou).toBe(false)
+    })
+  })
+
   it('não troca o erro de chamadas de API pelo jogo', async () => {
     servidorResponde(502)
     const r = await pedir('https://exemplo.com/api/clientes', 'application/json')
