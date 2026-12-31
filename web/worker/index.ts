@@ -6,6 +6,9 @@ type Env = { ASSETS: { fetch: (entrada: Request | URL | string) => Promise<Respo
 /** Erros de servidor fora do ar. O 500 fica de fora: é bug da aplicação, não queda. */
 const ERROS_FORA_DO_AR = [502, 503, 504, 520, 521, 522, 523, 524, 525, 526, 530]
 
+/** Tempo máximo de espera pelo servidor ao abrir uma página. Sem isto, a tela fica em branco até a Cloudflare desistir. */
+const ESPERA_MAXIMA_MS = 5000
+
 /** Pasta do JS e do CSS do jogo (build.assetsDir no vite.config.ts). O nome não pode existir no seu site. */
 const PASTA_DO_JOGO = '/pato-assets/'
 
@@ -35,10 +38,21 @@ const AVISO = `
         caixa.querySelector('p').textContent = 'O site voltou!'
         caixa.querySelector('button').hidden = false
       } catch {}
-    }, 30000)
+    }, 10000)
   })()
 </script>
 `
+
+/** Busca no servidor, desistindo se ele não COMEÇAR a responder a tempo. Depois que começa, não há limite. */
+async function buscarComLimite(request: Request): Promise<Response> {
+  const controle = new AbortController()
+  const relogio = setTimeout(() => controle.abort(), ESPERA_MAXIMA_MS)
+  try {
+    return await fetch(request, { signal: controle.signal })
+  } finally {
+    clearTimeout(relogio)
+  }
+}
 
 async function paginaDoJogo(env: Env): Promise<Response> {
   const html = await (await env.ASSETS.fetch('https://assets.local/')).text()
@@ -61,16 +75,20 @@ export default {
       return env.ASSETS.fetch(request)
     }
 
+    const querPagina = request.headers.get('Accept')?.includes('text/html') ?? false
+    // Só ao abrir páginas: envio de formulário, API e download podem demorar de verdade.
+    const temLimite = querPagina && (request.method === 'GET' || request.method === 'HEAD')
+
     let resposta: Response | null = null
     try {
-      resposta = await fetch(request)
+      resposta = await (temLimite ? buscarComLimite(request) : fetch(request))
     } catch {
-      // Sem conexão com o servidor: segue como fora do ar.
+      // Sem conexão ou sem resposta a tempo: segue como fora do ar.
     }
     if (resposta && !ERROS_FORA_DO_AR.includes(resposta.status)) return resposta
 
     // Imagens, scripts e chamadas de API recebem o erro normal, não uma página.
-    if (!request.headers.get('Accept')?.includes('text/html')) {
+    if (!querPagina) {
       return resposta ?? new Response('Site fora do ar', { status: 503 })
     }
     return paginaDoJogo(env)
